@@ -1,0 +1,548 @@
+/* ============================================================
+   CV STYLESHEET — Varanasi Sai Charan
+   Design: Two-column (dark navy sidebar + white main panel)
+   Inspired by the classic professional CV reference style
+   ============================================================ */
+
+/* ── Google Fonts ─────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600;700;800&family=Open+Sans:wght@300;400;500;600&display=swap');
+
+/* ── CSS Custom Properties (Design Tokens) ────────────────── */
+:root {
+  --sidebar-bg:       #1a2e4a;   /* deep navy */
+  --sidebar-accent:   #2e80c7;   /* bright blue accent */
+  --sidebar-text:     #c8d8ea;   /* soft light text */
+  --sidebar-label:    #7aaedb;   /* muted label blue */
+  --sidebar-heading:  #ffffff;   /* section headings */
+  --sidebar-border:   #2a4a6a;   /* subtle divider */
+
+  --main-bg:          #ffffff;
+  --main-text:        #2c2c2c;
+  --main-muted:       #666666;
+  --main-accent:      #1a5fa8;   /* link / accent blue */
+  --main-border:      #dde6f0;
+  --main-section-bg:  #f5f8fd;
+
+  --star-filled:      #2e80c7;
+  --star-empty:       #3a5a7a;
+
+  --sidebar-width:    260px;
+  --font-primary:     'Raleway', sans-serif;
+  --font-body:        'Open Sans', sans-serif;
+
+  --radius-sm:        4px;
+  --radius-md:        8px;
+  --shadow-card:      0 2px 12px rgba(26, 46, 74, 0.10);
+}
+
+/* ── Reset & Base ─────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: #e8eef6;
+  color: var(--main-text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--main-accent);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+a:hover { color: var(--sidebar-accent); text-decoration: underline; }
+
+ul { list-style: none; }
+
+/* ============================================================
+   CV WRAPPER — outer page card
+   ============================================================ */
+.cv-wrapper {
+  display: flex;
+  min-height: 100vh;
+  max-width: 1000px;
+  margin: 32px auto;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 8px 40px rgba(26, 46, 74, 0.22);
+  background: var(--main-bg);
+}
+
+/* ============================================================
+   LEFT SIDEBAR
+   ============================================================ */
+.sidebar {
+  width: var(--sidebar-width);
+  min-width: var(--sidebar-width);
+  background: var(--sidebar-bg);
+  color: var(--sidebar-text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 36px 0 40px;
+  gap: 0;
+}
+
+/* ── Profile Photo ──────────────────────────────────────── */
+.photo-wrapper {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  padding: 4px;
+  background: linear-gradient(135deg, var(--sidebar-accent), #1a4a7a);
+  margin-bottom: 28px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.35);
+  flex-shrink: 0;
+}
+
+.profile-photo {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  border: 3px solid var(--sidebar-bg);
+}
+
+/* ── Sidebar Sections ───────────────────────────────────── */
+.sidebar-section {
+  width: 100%;
+  padding: 20px 24px;
+  border-top: 1px solid var(--sidebar-border);
+}
+
+.sidebar-heading {
+  font-family: var(--font-primary);
+  font-size: 0.70rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sidebar-accent);
+  margin-bottom: 14px;
+}
+
+/* ── Personal Details List ──────────────────────────────── */
+.detail-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.detail-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.detail-icon {
+  font-size: 0.85rem;
+  margin-top: 2px;
+  flex-shrink: 0;
+  width: 18px;
+  text-align: center;
+}
+
+.detail-list div {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.detail-list label {
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sidebar-label);
+  line-height: 1.2;
+}
+
+.detail-list span,
+.detail-list a {
+  font-size: 0.72rem;
+  color: var(--sidebar-text);
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.detail-list a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* ── Interests List ─────────────────────────────────────── */
+.interests-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.interests-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  color: var(--sidebar-text);
+}
+
+.interest-bullet {
+  color: var(--sidebar-accent);
+  font-size: 0.70rem;
+}
+
+/* ── Languages List & Stars ─────────────────────────────── */
+.languages-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.languages-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.lang-name {
+  font-size: 0.75rem;
+  color: var(--sidebar-text);
+  font-weight: 500;
+}
+
+.stars {
+  display: flex;
+  gap: 3px;
+}
+
+.star {
+  font-size: 0.85rem;
+  line-height: 1;
+  transition: transform 0.15s;
+}
+
+.star.filled  { color: var(--star-filled); }
+.star.empty   { color: var(--star-empty);  opacity: 0.5; }
+
+/* ============================================================
+   RIGHT MAIN CONTENT PANEL
+   ============================================================ */
+.main-content {
+  flex: 1;
+  padding: 40px 44px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  background: var(--main-bg);
+  overflow: hidden;
+}
+
+/* ── CV Header ──────────────────────────────────────────── */
+.cv-header {
+  padding-bottom: 4px;
+}
+
+.cv-name {
+  font-family: var(--font-primary);
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: #111827;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.cv-title {
+  font-family: var(--font-primary);
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--main-accent);
+  margin-top: 6px;
+}
+
+.header-divider {
+  height: 2px;
+  background: linear-gradient(90deg, var(--sidebar-accent) 0%, transparent 100%);
+  margin: 14px 0;
+  border-radius: 2px;
+}
+
+.cv-tagline {
+  font-size: 0.82rem;
+  color: var(--main-muted);
+  line-height: 1.75;
+  max-width: 560px;
+}
+
+/* ── Section Heading ────────────────────────────────────── */
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.section-icon {
+  font-size: 1.1rem;
+  background: var(--sidebar-bg);
+  color: #fff;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 0.9rem;
+}
+
+.section-heading h2 {
+  font-family: var(--font-primary);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #1a2e4a;
+  white-space: nowrap;
+}
+
+.heading-line {
+  flex: 1;
+  height: 1px;
+  background: var(--main-border);
+  margin-left: 6px;
+}
+
+/* ── Timeline (Projects & Education) ───────────────────── */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-left: 2px solid var(--main-border);
+  margin-left: 15px;
+}
+
+.timeline-item {
+  position: relative;
+  padding: 0 0 22px 28px;
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -7px;
+  top: 5px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--main-bg);
+  border: 2px solid var(--sidebar-accent);
+  transition: background 0.2s;
+}
+
+.timeline-item:hover .timeline-dot {
+  background: var(--sidebar-accent);
+}
+
+.timeline-content {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.timeline-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.timeline-title {
+  font-family: var(--font-primary);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #1a2e4a;
+  line-height: 1.3;
+}
+
+.timeline-date {
+  font-size: 0.70rem;
+  color: var(--main-muted);
+  white-space: nowrap;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+.timeline-sub {
+  font-size: 0.74rem;
+  font-style: italic;
+  color: var(--main-accent);
+  font-weight: 500;
+}
+
+.timeline-desc {
+  font-size: 0.76rem;
+  color: var(--main-muted);
+  line-height: 1.65;
+  margin-top: 3px;
+}
+
+.project-link {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--main-accent);
+  background: var(--main-section-bg);
+  border: 1px solid var(--main-border);
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.2s, color 0.2s;
+}
+
+.project-link:hover {
+  background: var(--sidebar-accent);
+  color: #fff;
+  border-color: var(--sidebar-accent);
+  text-decoration: none;
+}
+
+/* ── Skills Grid ────────────────────────────────────────── */
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 32px;
+}
+
+.skill-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.skill-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.skill-name {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #1a2e4a;
+  font-family: var(--font-primary);
+}
+
+.skill-percent {
+  font-size: 0.65rem;
+  color: var(--main-muted);
+}
+
+.skill-track {
+  height: 5px;
+  background: var(--main-border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.skill-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--sidebar-accent), #5aade0);
+  border-radius: 10px;
+  width: 0;                        /* starts at 0 for animation */
+  animation: growBar 1s ease-out forwards;
+}
+
+@keyframes growBar {
+  from { width: 0; }
+  to   { width: var(--target-width, 100%); }
+}
+
+/* Give each bar its own animation-delay for stagger effect */
+.skill-item:nth-child(1) .skill-fill { animation-delay: 0.1s; }
+.skill-item:nth-child(2) .skill-fill { animation-delay: 0.2s; }
+.skill-item:nth-child(3) .skill-fill { animation-delay: 0.3s; }
+.skill-item:nth-child(4) .skill-fill { animation-delay: 0.4s; }
+.skill-item:nth-child(5) .skill-fill { animation-delay: 0.5s; }
+.skill-item:nth-child(6) .skill-fill { animation-delay: 0.6s; }
+.skill-item:nth-child(7) .skill-fill { animation-delay: 0.7s; }
+
+/* ============================================================
+   PRINT STYLES — looks great when printed / saved as PDF
+   ============================================================ */
+@media print {
+  body { background: white; }
+
+  .cv-wrapper {
+    margin: 0;
+    border-radius: 0;
+    box-shadow: none;
+    max-width: 100%;
+  }
+
+  .skill-fill {
+    animation: none !important;
+  }
+}
+
+/* ============================================================
+   RESPONSIVE — tablet and mobile breakpoints
+   ============================================================ */
+@media (max-width: 760px) {
+  .cv-wrapper {
+    flex-direction: column;
+    margin: 0;
+    border-radius: 0;
+    min-height: 100vh;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-width: unset;
+    padding: 28px 20px 24px;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .sidebar-section {
+    width: 100%;
+    padding: 14px 0;
+  }
+
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .main-content {
+    padding: 28px 20px 36px;
+    gap: 28px;
+  }
+
+  .cv-name {
+    font-size: 1.9rem;
+  }
+
+  .timeline-row {
+    flex-direction: column;
+    gap: 2px;
+  }
+}
+
+@media (max-width: 480px) {
+  .cv-name { font-size: 1.6rem; }
+  .main-content { padding: 20px 16px 28px; }
+}
